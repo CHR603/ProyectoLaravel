@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Employee;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ProductController;
 
 Route::view('/', 'landing.index')->name('home');
 
@@ -42,3 +43,5 @@ Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStar
 
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])
     ->name('employees.born');
+
+Route::resource('product', ProductController::class);
