@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use Illuminate\Http\Request;
+
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\StoreProductRequest;
 
 class ProductController extends Controller
 {
@@ -24,11 +25,12 @@ class ProductController extends Controller
     }
 
     // Guardar un nuevo producto
-    public function store(Request $request): RedirectResponse
+    public function store(StoreProductRequest $request): RedirectResponse
     {
-        Product::create($request->all());
+        Product::create($request->validated());
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')
+            ->with('success', 'Producto creado correctamente.');
     }
 
     // Mostrar los detalles de un producto
@@ -44,11 +46,12 @@ class ProductController extends Controller
     }
 
     // Actualizar un producto
-    public function update(Request $request, Product $product): RedirectResponse
+    public function update(StoreProductRequest $request, Product $product): RedirectResponse
     {
-        $product->update($request->all());
+        $product->update($request->validated());
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')
+            ->with('success', 'Producto actualizado correctamente.');
     }
 
     // Eliminar un producto
@@ -56,6 +59,7 @@ class ProductController extends Controller
     {
         $product->delete();
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')
+            ->with('danger', 'Producto eliminado correctamente.');
     }
 }
